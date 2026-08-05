@@ -36,18 +36,26 @@ startServer();
 
 // Load and cache reasons data
 function loadReasons() {
-  try {
-    const reasonsPath = path.join(__dirname, 'reasons', 'combined.json');
-    const data = fs.readFileSync(reasonsPath, 'utf-8');
-    reasonsCache = JSON.parse(data);
-    supportedLangs = Object.keys(reasonsCache);
-  } catch (error) {
-    if (error.code === 'ENOENT') {
-      console.error('❌ File combined.json not found. Please run "npm run compile-lang" to compile language files first.');
-    } else {
-      console.error('Error loading reasons:', error.message);
-    }
+  const reasonsDir = path.join(__dirname, 'reasons');
+  const files = fs.readdirSync(reasonsDir)
+    .filter(f => f.endsWith('.json') && f !== 'combined.json');
+
+  if (files.length === 0) {
+    throw new Error('No language files found in reasons/');
   }
+
+  const cache = {};
+  for (const file of files) {
+    const lang = path.parse(file).name;
+    const content = fs.readFileSync(path.join(reasonsDir, file), 'utf-8');
+    const reasons = JSON.parse(content);
+    if (!Array.isArray(reasons)) {
+      throw new Error(`${file} should contain an array of reasons`);
+    }
+    cache[lang] = reasons;
+  }
+  reasonsCache = cache;
+  supportedLangs = Object.keys(reasonsCache);
 }
 
 // Optimized random selection function

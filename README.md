@@ -25,7 +25,15 @@ Sometimes we all need someone to tell us:
 
 If you're reading this and you're struggling too, know that you're not alone. This little API is my way of sending you a virtual hug and a reminder that you matter. We're in this together. 🤗
 
+## 💜 Live demo
+
+[English](https://hope.passarelli.dev/reasons) · [Italiano](https://hope.passarelli.dev/reasons?lang=it) · [Français](https://hope.passarelli.dev/reasons?lang=fr) · [Deutsch](https://hope.passarelli.dev/reasons?lang=de) · [العربية](https://hope.passarelli.dev/reasons?lang=ar)
+
+[API status](https://hope.passarelli.dev/health) returns the available languages and total message count.
+
 ## 🚀 Quick Start
+
+Requires Node.js 22.12 or later.
 
 ### Installation
 
@@ -35,10 +43,13 @@ git clone https://github.com/Ale1x/staystrong.git
 cd staystrong
 
 # Install dependencies
-npm install
+npm ci
 
 # Compile language files
 npm run compile-lang
+
+# Run the tests
+npm test
 
 # Start the server
 npm start
@@ -81,7 +92,6 @@ The Docker setup includes:
 - Production-ready Node.js environment
 - Health checks for container monitoring
 - Environment variable support
-- Optimized multi-stage build for smaller image size
 - Pre-built image available at `ghcr.io/ale1x/staystrong`
 
 ## 📖 API Usage
@@ -91,7 +101,7 @@ The Docker setup includes:
 **Endpoint:** `GET /reasons`
 
 **Query Parameters:**
-- `lang` (optional): Language code (`en` for English, `it` for Italian, `de` for German, `ar` for Arabic (more to come)). Defaults to `en`.
+- `lang` (optional) accepts `en`, `it`, `de`, `fr` or `ar`. Missing, unsupported or repeated codes default to English.
 
 **Example Requests:**
 
@@ -129,18 +139,19 @@ The API implements rate limiting to ensure fair usage:
 
 ## 🌍 Supported Languages
 
-- **English** (`en`) - 500 motivational reasons
-- **Germany** (`de`) - 500 motivational reasons
+- **English** (`en`) - 460 motivational reasons
+- **German** (`de`) - 460 motivational reasons
+- **French** (`fr`) - 462 motivational reasons
 - **Italian** (`it`) - 500 motivational reasons
 - **Arabic** (`ar`) - 460 motivational reasons
 
 ## 🛠️ Technical Details
 
-- **Framework:** Express.js (^5.1.0)
-- **Rate Limiting:** express-rate-limit (^7.5.0)
+- **Framework:** Express.js
+- **Rate Limiting:** express-rate-limit
 - **Response Format:** JSON
 - **Content-Type:** `application/json`
-- **CORS:** Not configured (add if needed for browser clients)
+- **CORS:** Public read access from any origin
 
 ## 📝 Contributing
 
@@ -148,10 +159,10 @@ Want to help make StayStrong better? Here are some ways to contribute:
 
 ### Adding New Languages
 
-1. Create a new JSON file in the `reasons/` directory (e.g., `fr.json` for French)
+1. Create a new JSON file in the `reasons/` directory (e.g., `es.json` for Spanish)
 2. Add an array of motivational reasons in that language
 3. Run `npm run compile-lang` to update the combined language file
-4. Update the `supportedLangs` documentation
+4. Update the supported languages list
 
 ### Adding More Reasons
 
@@ -224,7 +235,7 @@ This project is open source. Feel free to use it, modify it, and share it to hel
 
 **JavaScript/Fetch:**
 ```javascript
-fetch('https://your-domain.com/reasons?lang=en')
+fetch('https://hope.passarelli.dev/reasons?lang=en')
   .then(response => response.json())
   .then(data => console.log(data.reason));
 ```
@@ -233,7 +244,7 @@ fetch('https://your-domain.com/reasons?lang=en')
 ```python
 import requests
 
-response = requests.get('https://your-domain.com/reasons?lang=it')
+response = requests.get('https://hope.passarelli.dev/reasons?lang=it')
 data = response.json()
 print(data['reason'])
 ```
